@@ -1,25 +1,24 @@
 class Solution:
-    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
-        candidates = sorted(candidates)
-        backtracked = [0] * len(candidates)
-        res = []
+    def combinationSum2(self, candidates: list[int], target: int) -> list[list[int]]:
+        candidates.sort()
+        res = [] 
+        n = len(candidates) 
 
-        def backtracking(start_index, combs):
-            if sum(combs) == target:
-                res.append(combs.copy())
-                return
-            
-            if sum(combs) > target:
+        def bt(idx, cur_sum, cur_combs):
+            if cur_sum > target:
                 return 
 
+            if cur_sum == target and cur_combs not in res:
+                res.append(cur_combs.copy())
+                return 
             
-            for i in range(start_index, len(candidates)):
-                if i > start_index and candidates[i] == candidates[i-1]:
+            for i in range(idx, n):
+                if i > idx and candidates[i] == candidates[i-1]:
                     continue
-                
-                combs.append(candidates[i])
-                backtracking(i+1, combs)
-                combs.pop()
-
-        backtracking(0,[])
-        return res 
+                cur_sum += candidates[i]
+                cur_combs.append(candidates[i])
+                bt(i+1, cur_sum, cur_combs) 
+                cur_combs.pop()
+                cur_sum-=candidates[i]
+        bt(0, 0, [])
+        return res
